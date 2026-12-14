@@ -6,18 +6,19 @@ SELECT setseed(0.42);
 BEGIN;
 
 -- 1. Довідник зливових колекторів (6 об'єктів у 4 районах Харкова)
-INSERT INTO storm_collector (code, name, district_id, depth_cm, diameter_mm, installed_on, has_backflow_valve)
-SELECT v.code, v.name, d.district_id, v.depth_cm, v.diameter_mm, v.installed_on::date, v.has_backflow_valve
+INSERT INTO storm_collector (code, name, district_id, depth_cm, diameter_mm, installed_on, has_backflow_valve, material)
+SELECT v.code, v.name, d.district_id, v.depth_cm, v.diameter_mm, v.installed_on::date, v.has_backflow_valve, v.material
 FROM (VALUES
-    ('SC-01', 'Колектор просп. Героїв Харкова', 'Індустріальний',  200.0, 1200, '2018-06-15', TRUE),
-    ('SC-02', 'Колектор вул. Сумська',           'Київський',       250.0, 1500, '2016-09-20', TRUE),
-    ('SC-03', 'Колектор вул. Полтавський Шлях',  'Холодногірський', 180.0, 1000, '2012-04-10', FALSE),
-    ('SC-04', 'Колектор просп. Науки',           'Шевченківський',  240.0, 1400, '2020-08-05', TRUE),
-    ('SC-05', 'Колектор просп. Індустріальний',  'Індустріальний',  190.0, 1100, '2015-11-12', FALSE),
-    ('SC-06', 'Колектор вул. Академіка Павлова', 'Київський',       220.0, 1300, '2019-05-28', TRUE)
-) AS v(code, name, district, depth_cm, diameter_mm, installed_on, has_backflow_valve)
+    ('SC-01', 'Колектор просп. Героїв Харкова', 'Індустріальний',  200.0, 1200, '2018-06-15', TRUE,  'поліетилен (ПНД)'),
+    ('SC-02', 'Колектор вул. Сумська',           'Київський',       250.0, 1500, '2016-09-20', TRUE,  'залізобетон'),
+    ('SC-03', 'Колектор вул. Полтавський Шлях',  'Холодногірський', 180.0, 1000, '2012-04-10', FALSE, 'поліетилен (ПНД)'),
+    ('SC-04', 'Колектор просп. Науки',           'Шевченківський',  240.0, 1400, '2020-08-05', TRUE,  'залізобетон'),
+    ('SC-05', 'Колектор просп. Індустріальний',  'Індустріальний',  190.0, 1100, '2015-11-12', FALSE, 'поліетилен (ПНД)'),
+    ('SC-06', 'Колектор вул. Академіка Павлова', 'Київський',       220.0, 1300, '2019-05-28', TRUE,  'залізобетон')
+) AS v(code, name, district, depth_cm, diameter_mm, installed_on, has_backflow_valve, material)
 JOIN district d ON d.name = v.district
 ON CONFLICT (code) DO NOTHING;
+
 
 -- 2. Погодинна сітка на 45 діб (1080 годин: 2025-10-01 .. 2025-11-14)
 --    та 3 зливи різної інтенсивності в усіх районах:
