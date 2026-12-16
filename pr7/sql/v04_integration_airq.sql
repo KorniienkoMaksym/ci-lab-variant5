@@ -19,7 +19,7 @@ pm25_days AS (
     JOIN sensor se USING (sensor_id)
     JOIN station s USING (station_id)
     WHERE m.pollutant_code = 'PM2.5'
-      AND m.quality = '0'
+      AND m.quality = 'O'
       AND m.measured_at >= '2025-10-01' AND m.measured_at < '2025-11-15'
     GROUP BY s.district_id, day
 )
