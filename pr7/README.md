@@ -135,7 +135,7 @@ classDiagram
 * `level_reading`: **6 480** рядків (6 колекторів × 1 080 год, $\ge 5\,000$ за вимогою) із гідравлічним відгуком на зливи із запізненням `1–3` год;
 * `collector_alert`: **6** рядків (заповнення > 80% глибини під час зливи 08.11.2025).
 
-Посилання на успішний запуск конвеєра `pr7-db`: [переглянути GitHub Actions](https://github.com/KorniienkoMaksym/ci-lab-variant5/actions/runs/49192980032)
+Посилання на успішний запуск конвеєра `pr7-db`: [переглянути GitHub Actions](https://github.com/KorniienkoMaksym/ci-lab-variant5/actions/runs/49685289201)
 
 ## 5. Запити варіанта
 
