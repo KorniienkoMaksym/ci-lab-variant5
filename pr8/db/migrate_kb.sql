@@ -7,37 +7,37 @@ SET search_path = airq, public;
 
 -- ---------- V7 ----------
 SELECT NOT EXISTS (SELECT 1 FROM schema_history
-                   WHERE version = 7) AS todo \gset
+                   WHERE version = 10) AS todo \gset
 \if :todo
   \echo 'V7__kb_core.sql: applying'
   BEGIN;
   \ir migration/V7__kb_core.sql
   INSERT INTO schema_history (version, script)
-  VALUES (7, 'V7__kb_core.sql');
+  VALUES (10, 'V7__kb_core.sql');
   COMMIT;
 \endif
 
 -- ---------- V8 ----------
 SELECT NOT EXISTS (SELECT 1 FROM schema_history
-                   WHERE version = 8) AS todo \gset
+                   WHERE version = 11) AS todo \gset
 \if :todo
   \echo 'V8__kb_air_demo.sql: applying'
   BEGIN;
   \ir migration/V8__kb_air_demo.sql
   INSERT INTO schema_history (version, script)
-  VALUES (8, 'V8__kb_air_demo.sql');
+  VALUES (11, 'V8__kb_air_demo.sql');
   COMMIT;
 \endif
 
 -- ---------- V9 (ваш варіант; розкоментуйте на кроці 10) ----------
 SELECT NOT EXISTS (SELECT 1 FROM schema_history
-                    WHERE version = 9) AS todo \gset
+                   WHERE version = 12) AS todo \gset
 \if :todo
   \echo 'V9__kb_storm.sql: applying'
   BEGIN;
   \ir migration/V9__kb_storm.sql
   INSERT INTO schema_history (version, script)
-  VALUES (9, 'V9__kb_storm.sql');
+  VALUES (12, 'V9__kb_storm.sql');
   COMMIT;
 \endif
 
