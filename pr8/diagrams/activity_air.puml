@@ -1,0 +1,44 @@
+@startuml activity_air
+' Діаграма діяльності «Щодобова діагностика станцій моніторингу якості повітря» (розбір ПР8)
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam ActivityBackgroundColor #F7F8FB
+skinparam ActivityBorderColor #1E2761
+skinparam ActivityDiamondBackgroundColor #FFF6E0
+skinparam ActivityDiamondBorderColor #B8912F
+skinparam SwimlaneBorderColor #5B6472
+skinparam ArrowColor #5B6472
+
+|Система моніторингу|
+start
+:Отримати погодинні виміри
+PM2.5 і PM10 за минулу добу;
+:Обчислити добові ознаки станцій
+(подання kb.v_facts_air);
+:Пряме виведення
+kb.infer('air', доба, доба);
+if (Рекомендовано\nmaintenance_ticket?) then (так)
+  |Сервісна бригада|
+  :Перевірити живлення, зв'язок
+  і датчик; за потреби калібрувати;
+  |Система моніторингу|
+else (ні)
+endif
+if (Рекомендовано\npublic_alert або\ninspection_request?) then (так)
+  |Диспетчер|
+  :Переглянути висновки і пояснення
+  kb.explain(…);
+  if (Висновок підтверджено?) then (так)
+    :Надіслати сповіщення населенню
+    і (або) запит екоінспекції;
+  else (ні)
+    :Позначити хибне спрацювання
+    і передати експерту знань;
+  endif
+  |Система моніторингу|
+else (ні)
+endif
+:Зберегти журнал спрацювань
+і рішення людей;
+stop
+@enduml

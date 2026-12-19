@@ -1,0 +1,42 @@
+# Конвеєр ПР8: відтворити базу ПР7, застосувати міграції бази знань і перевірити її на еталонних випадках.
+name: pr8-kb
+on:
+  push:
+    paths: ['pr7/**', 'pr8/**', '.github/workflows/pr8-kb.yml']
+  workflow_dispatch:
+
+jobs:
+  knowledge-base:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cityair
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: cityair
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Відтворити базу ПР7 (міграції V1–V6 і дані)
+        run: bash pr8/ci/restore_pr7.sh
+
+      - name: Міграції бази знань V7–V9
+        run: psql -v ON_ERROR_STOP=1 -f pr8/db/migrate_kb.sql
+
+      - name: Сценарні дані
+        run: for f in pr8/db/seed/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done
+
+      - name: Тести бази знань (еталонні випадки і цілісність правил)
+        run: psql -v ON_ERROR_STOP=1 -f pr8/tests/run_tests.sql
+
+      - name: Запити розбору і варіанта виконуються без помилок
+        run: for f in pr8/sql/*.sql; do echo "== $f"; psql -v ON_ERROR_STOP=1 -q -f "$f" > /dev/null; done
